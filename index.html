@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A calm, local workspace for deep research. Connect claims to sources, keep counter-evidence visible, and export your reasoning.">
+  <meta name="theme-color" content="#173d36">
+  <title>Research Atlas — Make your reasoning visible</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <a class="brand" href="#main"><img src="assets/icon.svg" width="42" height="42" alt=""><span>research<span class="brand-light">atlas</span><small>MAKE YOUR REASONING VISIBLE</small></span></a>
+      <div class="workspace-label">YOUR WORKSPACE <span>01</span></div>
+      <button id="edit-brief" class="workspace-card"><span class="workspace-glyph" aria-hidden="true">↗</span><strong id="sidebar-title">Untitled research</strong><span>Edit research brief <span aria-hidden="true">↗</span></span></button>
+      <nav class="view-nav" aria-label="Research views">
+        <button data-view="claims" aria-current="page"><span aria-hidden="true">◈</span> Evidence map <b id="nav-claims">0</b></button>
+        <button data-view="sources"><span aria-hidden="true">▤</span> Source library <b id="nav-sources">0</b></button>
+        <button data-view="questions"><span aria-hidden="true">?</span> Open questions <b id="nav-questions">0</b></button>
+      </nav>
+      <div class="sidebar-rule"></div>
+      <p class="sidebar-section">TAKE YOUR WORK WITH YOU</p>
+      <button class="sidebar-action" id="export-json"><span aria-hidden="true">↓</span> Download workspace</button>
+      <button class="sidebar-action" id="export-report"><span aria-hidden="true">↗</span> Export research report</button>
+      <button class="sidebar-action" id="import-json"><span aria-hidden="true">↑</span> Import workspace</button>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+      <div class="privacy-card"><span class="privacy-dot" aria-hidden="true"></span><strong>Your research stays here.</strong><p>No accounts. No AI API. No uploads.<br>Save on your device when you choose.</p><button id="forget-saved">Forget saved copy</button></div>
+      <div class="sidebar-footer">A CANTALOPAPPS PROJECT <span>↗</span></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="view-breadcrumb">Evidence map</strong></div><div class="top-actions"><span id="save-status" class="save-status">Example · not saved</span><button class="button secondary compact" id="new-workspace">New</button><button class="button primary compact" id="save-workspace">Save on device</button></div></header>
+      <main id="main" tabindex="-1">
+        <div id="storage-warning" class="notice warning" role="alert" hidden></div>
+        <section class="intro" aria-labelledby="workspace-title"><div><p class="eyebrow">A WORKSPACE FOR CURIOUS MINDS <button class="text-button brief-link" data-action="edit-brief">Edit brief ↗</button></p><h1 id="workspace-title">Rethinking the weekly update</h1><p id="research-question" class="research-question"></p></div><div class="intro-mark" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span><span class="orbit-core">a</span><span class="orbit-point"></span></div></section>
+        <div id="demo-notice" class="notice"><span class="notice-icon" aria-hidden="true">✳</span><p><strong>A fictional research exercise.</strong> Explore the example, then start a workspace for your own question. These notes are invented; they are not academic sources.</p><button id="start-blank">Start fresh <span aria-hidden="true">↗</span></button></div>
+        <div class="mobile-tools" aria-label="Workspace files"><button class="button secondary" data-action="export-json">Backup</button><button class="button secondary" data-action="export-report">Report</button><button class="button secondary" data-action="import-json">Import</button><button class="button secondary" data-action="load-example">Example</button></div>
+        <section class="metrics" aria-label="Research progress">
+          <div class="metric"><span>Sources collected</span><strong id="stat-sources">0</strong><small>Keep the original context</small></div>
+          <div class="metric"><span>Claims with evidence</span><strong id="stat-linked">0<span>/ 0</span></strong><small>Connect ideas to their sources</small></div>
+          <div class="metric"><span>Claims reviewed</span><strong id="stat-reviewed">0</strong><small>Your review, made explicit</small></div>
+          <div class="metric"><span>Questions still open</span><strong id="stat-open">0</strong><small>Good research leaves room</small></div>
+        </section>
+        <section id="claims-view" class="view-panel" aria-labelledby="claims-heading">
+          <div class="section-heading"><div><p class="eyebrow">FOLLOW THE EVIDENCE</p><h2 id="claims-heading">Your evidence map<span class="count-pill" id="claims-count">0</span></h2></div><button class="button primary" id="add-claim"><span aria-hidden="true">+</span> Add a claim</button></div>
+          <div class="filterbar"><label class="search-wrap"><span aria-hidden="true">⌕</span><input type="search" id="claim-search" placeholder="Search claims, sources, and notes" aria-label="Search claims, sources, and notes"></label><label class="filter-label">Show <select id="claim-filter"><option value="all">All claims</option><option value="unlinked">Without evidence</option><option value="challenged">With counter-evidence</option><option value="reviewed">Reviewed</option></select></label></div>
+          <div class="evidence-layout"><div><div id="claims-list" class="claims-list"></div><div id="claims-empty" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">◈</span><h3>No claims here yet.</h3><p id="claims-empty-copy">Write one idea you want to examine, then connect it to a source.</p><button class="button secondary" id="empty-add-claim">Add your first claim</button></div></div><aside class="guide-card"><p class="eyebrow">A SMALL RESEARCH HABIT</p><h3>Let the evidence<br>push back.</h3><p>Record what challenges an idea alongside what supports it. A source can also provide context without deciding the question.</p><div class="stance-legend"><span class="badge supports">Supports</span><span class="badge challenges">Challenges</span><span class="badge context">Context</span></div><div class="guide-rule"></div><p class="guide-footnote">A “reviewed” label records your review. It does not certify that a claim is true.</p><button id="load-example" class="text-button">Explore the fictional example <span aria-hidden="true">↗</span></button></aside></div>
+        </section>
+        <section id="sources-view" class="view-panel" aria-labelledby="sources-heading" hidden>
+          <div class="section-heading"><div><p class="eyebrow">KEEP THE CONTEXT CLOSE</p><h2 id="sources-heading">Source library<span class="count-pill" id="sources-count">0</span></h2></div><button class="button primary" id="add-source">+ Add a source</button></div>
+          <label class="search-wrap source-search"><span aria-hidden="true">⌕</span><input type="search" id="source-search" placeholder="Search source titles, URLs, and notes" aria-label="Search sources"></label>
+          <div id="sources-list" class="sources-grid"></div><div id="sources-empty" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">▤</span><h3>No sources to show.</h3><p>Add a paper, a webpage, an interview note, or another source you can inspect.</p><button class="button secondary" id="empty-add-source">Add a source</button></div>
+        </section>
+        <section id="questions-view" class="view-panel" aria-labelledby="questions-heading" hidden>
+          <div class="section-heading"><div><p class="eyebrow">MAKE UNCERTAINTY USEFUL</p><h2 id="questions-heading">Open questions<span class="count-pill" id="questions-count">0</span></h2></div><button class="button primary" id="add-question">+ Add a question</button></div>
+          <p class="section-description">Capture the gaps, checks, and next steps that could change your conclusion.</p><div id="questions-list" class="questions-list"></div><div id="questions-empty" class="empty-state" hidden><span class="empty-icon" aria-hidden="true">?</span><h3>What would change your mind?</h3><p>Add an unresolved question or a check you want to make.</p><button class="button secondary" id="empty-add-question">Add a question</button></div>
+        </section>
+        <footer class="main-footer"><span>Research Atlas <span aria-hidden="true">/</span> v1.0</span><button class="text-button" data-action="forget-saved">Forget saved copy</button><span>Keep your sources. Show your reasoning.</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="editor-dialog" aria-labelledby="dialog-title"><form id="editor-form"><div class="dialog-heading"><div><p class="eyebrow" id="dialog-kicker">RESEARCH ATLAS</p><h2 id="dialog-title">Add a source</h2></div><button type="button" id="close-dialog" class="icon-button" aria-label="Close editor">×</button></div><div id="dialog-fields"></div><p id="dialog-error" class="form-error" role="alert" hidden></p><div class="dialog-footer"><button type="button" id="cancel-dialog" class="button secondary">Cancel</button><button type="submit" id="dialog-submit" class="button primary">Save source</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

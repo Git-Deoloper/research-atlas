@@ -1,0 +1,16 @@
+{
+  "name": "research-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local evidence workspace for research questions, sources, claims and open questions.",
+  "license": "MIT",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/core.js && node --check src/app.js && node --check scripts/serve.mjs && node --check scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm run check && npm test && npm run build"
+  }
+}
