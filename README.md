@@ -96,4 +96,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Useful contributions include reproducibl
 
 ## License
 
-[MIT](LICENSE) © 2026 CantalopApps contributors.
+[MIT](LICENSE) © 2026 Git-Deoloper.
